@@ -1,0 +1,23 @@
+<!doctype html><html lang="de"><meta charset="utf-8"><title>Blütenzeit</title>
+<style>
+*{box-sizing:border-box}body{margin:0;overflow:hidden;color:#354b36;font:600 16px "Segoe UI",sans-serif}canvas{display:block}aside,footer,#hint,#home{position:absolute;display:flex;align-items:center;gap:14px;left:50%;transform:translateX(-50%);white-space:nowrap}aside,footer,#hint,dialog,#home{background:#fffae9;border-radius:26px;box-shadow:0 4px 0 #453b2026,0 8px 26px #34432423}aside{top:22px;padding:10px 22px;gap:10px}i{height:24px;border-left:1px solid #dcdac2;margin:0 6px}svg{width:29px;height:29px}footer{bottom:24px;padding:12px 22px;font-size:14px}kbd{background:#e8e9d4;padding:4px 7px;border-radius:7px;font:700 13px Segoe UI}#hint{bottom:104px;padding:10px 20px}#hint:empty,#home:empty{display:none}#home{top:86px;padding:6px 13px;font-size:13px}#dot{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:9px;height:9px;border-radius:50%;background:white;box-shadow:0 0 3px #36422b}
+dialog{color:inherit;border:none;padding:26px;width:min(560px,94vw)}dialog::backdrop{background:#203e3544;backdrop-filter:blur(4px)}h1{font: bold 34px Georgia;margin:0 0 14px}button{background:#416347;color:white;border:0;border-radius:18px;padding:11px 18px;font:inherit;cursor:pointer}button:hover{background:#59825a}button:disabled{color:#797d63;background:#ebe9d8;cursor:default}section{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-top:1px solid #dedec6}small{display:block;font-weight:400;margin-top:3px}#close{float:right}#start{font-size:17px}
+aside,footer,#dot,#home,#hint{pointer-events:none;user-select:none}#start{pointer-events:auto}footer{max-width:96vw;flex-wrap:wrap;justify-content:center}#dot::after{content:"";position:absolute;inset:-16px;border-radius:50%;background:conic-gradient(#ffeb82 var(--progress,0deg),transparent 0);mask:radial-gradient(transparent 53%,black 55%)}dialog{max-height:92vh;overflow:auto}
+
+#shop{background:radial-gradient(ellipse at center,#254536,#102422);color:#fff2cf;width:96vw;height:94vh;padding:14px 20px;border:2px solid #bb985e}
+#shop[open]{display:flex;flex-direction:column}
+header,article,nav{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header{justify-content:space-between;font: bold 22px Georgia}
+#map{width:100%;flex:1;min-height:0;touch-action:none;user-select:none;cursor:grab;text-anchor:middle;dominant-baseline:central}
+#map [data-i]{cursor:pointer}
+#map [data-i]:hover{filter:drop-shadow(0 0 6px #fff)}
+article{justify-content:space-between;border-top:1px solid #897a50;padding-top:10px}
+#buy:enabled{background:#ffdb8d;color:#293d2d}
+nav{gap:4px}nav button{padding:7px 12px}
+</style>
+<aside><svg viewBox="-16 -16 32 32"><g fill="white" stroke="#cabf99"><ellipse ry="15" rx="5"/><ellipse ry="15" rx="5" transform="rotate(60)"/><ellipse ry="15" rx="5" transform="rotate(-60)"/></g><circle r="6" fill="#ffb534"/></svg><span id="hand"></span><i></i><svg viewBox="0 0 32 32" stroke="#93532d" stroke-width="3" fill="none"><path d="M7 17Q16 -9 25 17"/><path fill="#edaa5b" d="M3 14H29L25 27H7Z"/><path d="M5 20H27"/></svg><span id="bank"></span><i></i><span id="zone"></span></aside>
+<div id="home"></div><div id="dot"></div><div id="hint"></div>
+<footer><span id="look"></span><button id="start">Wiese betreten</button><span><kbd>WASD</kbd> Laufen</span><span><kbd>E</kbd> Pflücken / Ablegen</span><span><kbd>U</kbd> Upgrades</span></footer>
+<dialog id="shop"><header>Blütenpfade<span id="balance"></span><button id="close">Zurück</button></header>
+<svg id="map"></svg><article><nav><button id="minus">−</button><button id="fit">Übersicht</button><button id="plus">+</button></nav><div><b id="detail"></b><small id="effect"></small></div><button id="buy"></button></article></dialog>
+<script src="spiel.js"></script></html>
